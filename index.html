@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUNDA LIST — Geometry Dash</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2c;--line:#252d40;--text:#f2f4fb;--muted:#8993aa;--red:#ff4d6d;--violet:#9b72ff;--green:#55d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30204b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0b0e17d9;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:950;letter-spacing:2px;font-size:21px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:3px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;transition:.18s}
+button:hover{border-color:var(--violet);transform:translateY(-1px)}button.primary{background:linear-gradient(110deg,#ff4d6d,#9b72ff);border:0;color:white}
+button.danger{color:#ff8297;border-color:#673044}.wrap{max-width:1120px;margin:0 auto;padding:34px 22px 70px}
+.hero{padding:26px 0 24px}.eyebrow{color:#bd9fff;font-size:11px;letter-spacing:2.5px;font-weight:800}
+h1{font-size:clamp(36px,7vw,64px);line-height:1;margin:12px 0 12px;letter-spacing:-2px}.hero p{color:var(--muted);max-width:600px;margin:0;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 28px}.stat,.card{background:linear-gradient(145deg,#151a29,#101420);border:1px solid var(--line);border-radius:15px}
+.stat{padding:16px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 14px}.search{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 13px;min-width:210px;flex:1;max-width:360px;outline:none}.search:focus,input:focus,select:focus{border-color:var(--violet)!important}
+.section-title{font-size:13px;letter-spacing:1.8px;color:#b6bfd2;font-weight:850}
+.list{display:flex;flex-direction:column;gap:9px}.level{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.rank{font-size:19px;font-weight:900;color:#a8b2c8;text-align:center}.level:nth-child(1) .rank{color:#ffcf70}.level:nth-child(2) .rank{color:#cbd5e1}.level:nth-child(3) .rank{color:#d99a72}
+.level-name{font-weight:850;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-top:4px}.difficulty{font-size:10px;letter-spacing:1px;color:#ff8297;border:1px solid #633044;background:#351927;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.level-actions{display:flex;gap:6px;margin-top:8px}.level-actions button{font-size:11px;padding:6px 9px}
+.empty{padding:34px;text-align:center;border:1px dashed #38415a;border-radius:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;padding:25px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.dialog{width:min(480px,100%);background:#121827;border:1px solid #39425b;border-radius:17px;padding:22px;box-shadow:0 25px 90px #0009}
+.dialog h2{margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 18px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#b9c2d4;font-weight:700}.field input,.field select{background:#0b101b;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);outline:none}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.notice{margin-top:18px;padding:12px 14px;background:#171b2b;border:1px solid #38334f;border-radius:10px;color:#b9b3d4;font-size:12px;line-height:1.5}
+.admin-label{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
+@media(max-width:600px){.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.level{grid-template-columns:38px 1fr;gap:9px}.difficulty{grid-column:2;justify-self:start}.nav{padding:13px 16px}.wrap{padding:25px 15px 55px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div><div class="brand">FUNDA<span> LIST</span></div><div class="tag">GEOMETRY DASH COMMUNITY RANKING</div></div><button id="adminBtn" class="primary">Entrar en modo admin</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">UNOFFICIAL DEMON RANKING</div><h1>THE DEMONLIST<span style="color:var(--red)">.</span></h1><p>El ranking de demons de nuestra comunidad. Consulta posiciones, descubre niveles y sigue los récords de los jugadores.</p></section>
+<section class="stats"><div class="stat"><strong id="total">0</strong><span>Demons listados</span></div><div class="stat"><strong id="extremes">0</strong><span>Extreme demons</span></div><div class="stat"><strong>#1</strong><span>Top demon</span></div></section>
+<div class="toolbar"><div class="section-title">RANKING PRINCIPAL <span style="color:var(--red)">/</span> EXTREME DEMONS</div><input class="search" id="search" placeholder="Buscar un demon o creador..."></div>
+<div id="adminTools" style="display:none;margin-bottom:14px"><button class="primary" id="addBtn">＋ Agregar demon</button> <span class="admin-label">● MODO ADMIN ACTIVO</span></div>
+<div class="list" id="list"></div>
+<div class="notice">Esta es la primera versión de FUNDA LIST. Los cambios se guardan en este navegador. Para que tus amigos vean una lista compartida y solo tú puedas modificarla de verdad, después conectaremos autenticación y una base de datos online.</div>
+</main>
+<footer>FUNDA LIST · Hecho para la comunidad · No afiliado oficialmente a Geometry Dash</footer>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Agregar demon</h2><p class="hint">Completa los datos del nivel.</p>
+<form id="levelForm">
+<div class="field"><label for="name">Nombre del demon</label><input id="name" required maxlength="60" placeholder="Ej. Tidal Wave"></div>
+<div class="field"><label for="creator">Creador</label><input id="creator" maxlength="60" placeholder="Nombre del creador"></div>
+<div class="field"><label for="difficulty">Dificultad</label><select id="difficulty"><option>Extreme Demon</option><option>Insane Demon</option><option>Hard Demon</option><option>Other</option></select></div>
+<div class="field"><label for="video">Link del video (opcional)</label><input id="video" type="url" placeholder="https://..."></div>
+<div class="form-actions"><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Guardar demon</button></div>
+</form></div></div>
+<script>
+const starter=[
+ {id:1,name:"Tidal Wave",creator:"OniLink",difficulty:"Extreme Demon",video:""},
+ {id:2,name:"Avernus",creator:"Presta",difficulty:"Extreme Demon",video:""},
+ {id:3,name:"Slaughterhouse",creator:"Icedcave",difficulty:"Extreme Demon",video:""},
+ {id:4,name:"Kyouki",creator:"Cursed",difficulty:"Extreme Demon",video:""},
+ {id:5,name:"Kocmoc",creator:"CherryTeam",difficulty:"Extreme Demon",video:""}
+];
+let levels=JSON.parse(localStorage.getItem("fundaLevels")||"null")||starter;
+const ADMIN_PASSWORD = "JCBSR.17 admin";
+let admin=false,editing=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("fundaLevels",JSON.stringify(levels))}
+function render(){
+ const q=$("search").value.toLowerCase();
+ const shown=levels.filter(x=>(x.name+" "+x.creator).toLowerCase().includes(q));
+ $("total").textContent=levels.length;
+ $("extremes").textContent=levels.filter(x=>x.difficulty==="Extreme Demon").length;
+ $("list").innerHTML="";
+ if(!shown.length){$("list").innerHTML='<div class="empty">No se encontraron demons. Prueba otra búsqueda.</div>';return}
+ shown.forEach((x)=>{
+  const rank=levels.indexOf(x)+1;
+  const el=document.createElement("article");el.className="level";
+  const actions=admin?`<div class="level-actions"><button data-edit="${x.id}">Editar</button><button class="danger" data-delete="${x.id}">Eliminar</button></div>`:"";
+  el.innerHTML=`<div class="rank">#${rank}</div><div><div class="level-name"></div><div class="meta"></div>${actions}</div><div class="difficulty"></div>`;
+  el.querySelector(".level-name").textContent=x.name;
+  el.querySelector(".meta").textContent="by "+(x.creator||"Creador desconocido");
+  el.querySelector(".difficulty").textContent=x.difficulty;
+  $("list").appendChild(el);
+ });
+}
+function openModal(item=null){
+ editing=item?item.id:null;$("modalTitle").textContent=item?"Editar demon":"Agregar demon";
+ $("name").value=item?.name||"";$("creator").value=item?.creator||"";
+ $("difficulty").value=item?.difficulty||"Extreme Demon";$("video").value=item?.video||"";
+ $("modal").classList.add("open");$("name").focus();
+}
+$("adminBtn").onclick=()=>{
+ if(admin){
+   admin=false;
+ }else{
+   const attempt=prompt("Contraseña de administrador:");
+   if(attempt===null)return;
+   if(attempt!==ADMIN_PASSWORD){alert("Contraseña incorrecta.");return;}
+   admin=true;
+ }
+ $("adminBtn").textContent=admin?"Salir de modo admin":"Entrar en modo admin";
+ $("adminTools").style.display=admin?"block":"none";
+ render();
+};
+$("addBtn").onclick=()=>openModal();
+$("cancel").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+$("search").oninput=render;
+$("list").onclick=e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.delete;
+ if(edit){openModal(levels.find(x=>x.id==edit))}
+ if(del&&confirm("¿Eliminar este demon de la lista?")){levels=levels.filter(x=>x.id!=del);save();render()}
+};
+$("levelForm").onsubmit=e=>{
+ e.preventDefault();
+ const item={id:editing||Date.now(),name:$("name").value.trim(),creator:$("creator").value.trim(),difficulty:$("difficulty").value,video:$("video").value.trim()};
+ if(editing){levels=levels.map(x=>x.id===editing?item:x)}else{levels.push(item)}
+ levels.sort((a,b)=>a.name.localeCompare(b.name));save();$("modal").classList.remove("open");render();
+};
+render();
+</script>
+</body></html>
